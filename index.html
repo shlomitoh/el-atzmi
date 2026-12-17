@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אל עצמי – הערכה עצמית</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--field:#0f5257;--bg:#f3f8f8;--card:#fff;--ink:#152022;--soft:#e6f1f1;--line:#cfe0e0;--mute:#566668;--acc:#ff6b4a;--acc2:#ffe3dc}
+@media(prefers-color-scheme:dark){:root{--field:#0b3b3f;--bg:#0e1415;--card:#162022;--ink:#eaf2f2;--soft:#1f2d2f;--line:#2b3a3c;--mute:#9fb1b2;--acc2:#4a2a22}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Heebo,sans-serif;line-height:1.15;margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--field);color:#fff;padding:30px 16px 70px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset-inline-start:-60px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:var(--acc);opacity:.9}
+header::before{content:"";position:absolute;inset-inline-start:120px;bottom:-40px;width:110px;height:110px;border-radius:50%;border:14px solid rgba(255,255,255,.18)}
+.hw{max-width:760px;margin:0 auto;position:relative;z-index:1}
+header h1{font-size:clamp(38px,7vw,56px)}
+header p{margin:8px 0 18px;opacity:.92;max-width:30em}
+.prog{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prog i{height:10px;flex:1;max-width:90px;border-radius:9px;background:rgba(255,255,255,.25);transition:background .3s}
+.prog i.on{background:#fff}.prog i.now{background:var(--acc)}
+.prog span{font-size:15px;margin-inline-start:6px;opacity:.9}
+
+main{max-width:760px;margin:-46px auto 0;padding:0 16px 48px;position:relative;z-index:2}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 12px 34px rgba(15,82,87,.14)}
+#chat{display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;white-space:pre-wrap}
+.msg.new{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.bot{background:var(--soft);align-self:flex-start;border-start-start-radius:4px}
+.bot h3{font-size:21px;margin:2px 0 4px}
+.tag{display:inline-block;background:var(--field);color:#fff;font-size:13px;border-radius:99px;padding:1px 10px;margin-bottom:4px}
+.me{background:var(--field);color:#fff;align-self:flex-end;border-start-end-radius:4px}
+.tip{color:var(--mute);font-size:15px;display:block;margin-top:4px}
+
+#pad{margin-top:14px}
+.lbl{font-size:15px;color:var(--mute);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{min-height:70px;padding:10px 6px;font-size:15px}.opt b{font-size:22px}}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 10px;min-height:84px;display:grid;place-items:center;gap:4px;text-align:center;font-weight:500;transition:.15s}
+.opt b{font-size:26px;line-height:1}
+@media(hover:hover){.opt:hover{border-color:var(--field);background:var(--soft)}}
+.rate{display:flex;gap:10px;justify-content:space-between}
+.rate button{flex:1;aspect-ratio:1;max-width:80px;border-radius:50%;border:2px solid var(--line);background:var(--card);font:700 24px Rubik}
+@media(hover:hover){.rate button:hover{background:var(--acc);border-color:var(--acc);color:#fff}}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chips button{background:var(--acc2);border:0;border-radius:999px;padding:8px 14px;min-height:44px;text-align:start}
+@media(hover:hover){.chips button:hover{outline:2px solid var(--acc)}}
+button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,107,74,.25)}
+.chips button:active,.opt:active,.rate button:active,.btn:active{filter:brightness(.92)}
+.exb{background:none;border:0;color:var(--field);font-weight:500;font-size:15px;min-height:44px;padding:0 4px;text-decoration:underline}
+@media(prefers-color-scheme:dark){.exb{color:#7cc4c8}}
+.exbox{background:var(--soft);border-radius:14px;padding:4px 14px;margin:0 0 10px;font-size:15px}
+.exbox p{margin:8px 0 0}
+textarea{width:100%;min-height:120px;resize:vertical;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--card);font-size:17px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 22px;min-height:46px;font-weight:700}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.two{display:grid;gap:12px}.two .btn{width:100%;min-height:56px;font-size:18px}
+.warn{color:#c8432a;font-size:15px;margin:6px 0 0}
+.cnt{color:var(--mute);font-size:14px;margin-inline-start:auto}
+
+#sum{margin-top:14px;background:var(--field);color:#fff;border-radius:22px;padding:24px 20px}
+#sum h2{font-size:clamp(30px,5vw,42px)}
+#sum p{margin:6px 0 14px;opacity:.92}
+#sum textarea{background:#fff;color:#152022;border:0;min-height:180px;font-size:18px;line-height:1.75}
+#sum .ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+#sum .cnt{color:rgba(255,255,255,.85)}
+#st{font-size:15px;margin:8px 0 0}
+#save{margin-top:18px;background:rgba(255,255,255,.1);border-radius:16px;padding:16px}
+#save h3{font-size:20px;margin-bottom:10px}
+.fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}}
+.fields label{display:grid;gap:4px;font-size:15px}
+.fields input,.fields select{font:inherit;font-size:17px;min-height:46px;border:0;border-radius:12px;padding:8px 12px;background:#fff;color:#152022}
+#svSt{font-size:15px;margin:8px 0 0;font-weight:500}
+#sum.load textarea{background:#e6f1f1;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+.btn:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<header><div class="hw">
+  <h1>אל עצמי ✨</h1>
+  <p>שלוש שאלות על המחצית שעברה ועל הדרך שלך. בסוף תקבלי פסקה מהמילים שלך, לתעודה.</p>
+  <div class="prog" id="prog"><i></i><i></i><i></i><i></i><span id="progT"></span></div>
+</div></header>
+<main>
+  <section class="card" id="chat" aria-live="polite"></section>
+  <section class="card" id="pad"></section>
+  <section id="sum" hidden>
+    <h2>אל עצמי</h2>
+    <p>זו הפסקה לתעודה. קראי אותה בקול – אם משהו לא נשמע כמוך, תקני כאן ישירות.</p>
+    <textarea id="sumT" aria-label="סיכום אל עצמי"></textarea>
+    <p id="st"></p>
+    <div class="row">
+      <button class="btn" id="copy">📋 העתקה</button>
+      <button class="btn ghost" id="regen">🔄 נסחי שוב</button>
+      <button class="btn ghost" id="restart">להתחיל מההתחלה</button>
+      <span class="cnt" id="sumCnt"></span>
+    </div>
+    <div id="save" hidden>
+      <h3>📨 שליחה למחנכת</h3>
+      <div class="fields">
+        <label>שם מלא<input id="nm" autocomplete="name" maxlength="60"></label>
+        <label>כיתה<select id="cl"><option value="">בחרי...</option></select></label>
+      </div>
+      <div class="row"><button class="btn" id="sv">שליחה ✔</button></div>
+      <p id="svSt" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const Q=[
+ {q:"מה עשית במחצית הזאת שנחשב השקעה בלימודים? מה יכולת לעשות ולא עשית מספיק?",
+  tip:"ציני גם דבר אחד שעשית, וגם דבר אחד שיכולת לעשות יותר. בכנות – זה בדיוק מה שמראה בגרות.",
+  rate:"עד כמה השקעת בלימודים במחצית הזו?",lo:"מעט",hi:"מאוד",
+  react:["תודה על הכנות. בואי נמצא גם דבר אחד שכן עשית.","תודה על הכנות. בואי נמצא גם דבר אחד שכן עשית.","יש פה השקעה. בואי נראה גם מה עוד היה אפשר.","נשמע שהשקעת! וגם כשמשקיעים, תמיד יש עוד מקום.","כל הכבוד על ההשקעה! ספרי גם מה עוד היית רוצה לעשות."],
+  d:[["📚","בשיעורים",["בשיעורים השקעתי בכך ש","השתדלתי להשתתף ב","יכולתי להקשיב יותר ב... ולא עשיתי מספיק כי "]],
+     ["📝","שיעורי בית ומשימות",["הקפדתי להגיש ","השקעתי בעבודה ב... כי ","יכולתי להשקיע יותר ב... אבל "]],
+     ["⏳","למידה למבחנים",["לפני מבחנים השקעתי ב","התחלתי ללמוד ... לפני המבחן","יכולתי להתכונן מוקדם יותר ל... ולא עשיתי מספיק כי "]],
+     ["🙋","בקשת עזרה ותגבורים",["כשלא הבנתי, ","הגעתי לתגבורים ב","יכולתי לבקש עזרה ב... ולא ביקשתי כי "]],
+     ["✍️","משהו אחר",["במחצית הזו השקעתי ב","אני גאה בעצמי על ","יכולתי לעשות יותר ב... ולא עשיתי מספיק כי "]]],
+  ex:"במחצית הזו הקפדתי להגיש את שיעורי הבית במתמטיקה ולהשתתף בשיעורים. יכולתי להתכונן מוקדם יותר למבחנים, ולא עשיתי מספיק כי השארתי את הלמידה ליום האחרון."},
+ {q:"מה בעינייך הערכים החשובים שהאולפנה מכוונת אליהם, ושחשוב לך לקחת איתך?",
+  tip:"בחרי ערך אחד או שניים שבאמת מדברים אלייך, וספרי מתי הרגשת אותם.",
+  rate:"עד כמה הערך הזה קרוב ללב שלך?",lo:"קצת",hi:"מאוד",
+  react:["גם התחלה של חיבור היא משמעותית. בואי ננסח אותה.","גם התחלה של חיבור היא משמעותית. בואי ננסח אותה.","יפה. בואי נראה איפה פגשת את הערך הזה.","נשמע שהערך הזה חשוב לך באמת.","רואים שזה ממש קרוב ללב שלך. בואי נכתוב את זה."],
+  d:[["📖","תורה ולימוד",["ערך שחשוב לי לקחת מהאולפנה הוא אהבת התורה, כי ","הרגשתי את חשיבות הלימוד כש","אני רוצה שהלימוד ילווה אותי גם "]],
+     ["🕯️","תפילה ועבודת ה'",["חשוב לי לקחת איתי את ","התפילה באולפנה נתנה לי ","הרגשתי חיבור כש"]],
+     ["🤝","חסד ונתינה",["ערך שחשוב לי לקחת מהאולפנה הוא החסד, כי ","הרגשתי את הנתינה כש","אני רוצה להמשיך לתת גם "]],
+     ["💛","מידות ודרך ארץ",["חשוב לי לקחת איתי את המידה של ","למדתי באולפנה ש","אני רוצה להקפיד יותר על "]],
+     ["👭","חברות ואחדות",["חשוב לי לקחת איתי את ","הרגשתי אחדות בכיתה כש","למדתי שחברות אמיתית היא "]],
+     ["🇮🇱","אהבת הארץ והעם",["חשוב לי לקחת איתי את ","הרגשתי שייכות כש","אני רוצה לתרום "]],
+     ["✍️","ערך אחר",["ערך שחשוב לי לקחת מהאולפנה הוא ... כי ","הרגשתי את הערך הזה כש","אני רוצה שהערך הזה ילווה אותי גם "]]],
+  ex:"ערך שחשוב לי לקחת מהאולפנה הוא החסד. הרגשתי אותו כשכל הכיתה התגייסה לעזור לחברה שהייתה חולה, ואני רוצה שהוא ילווה אותי גם בבית ובמשפחה."},
+ {q:"מה היעד שאת מציבה לעצמך למחצית הבאה?",
+  tip:"יעד טוב הוא קטן ומדויק, ויש לו צעד מעשי אחד לפחות.",
+  rate:"עד כמה את מאמינה שתצליחי?",lo:"לא בטוחה",hi:"בטוחה",
+  react:["אפשר להתחיל מיעד קטן מאוד – זה בסדר גמור.","אפשר להתחיל מיעד קטן מאוד – זה בסדר גמור.","יופי. צעד מעשי אחד יעזור לך להאמין יותר.","נשמע שיש לך כוח לזה!","איזה ביטחון! בואי נכתוב אותו."],
+  d:[["📈","ציון או מקצוע",["במחצית הבאה אני רוצה לשפר את ... ","כדי להגיע לזה אני ","אבקש עזרה מ"]],
+     ["🔁","הרגל למידה",["במחצית הבאה אני רוצה להתרגל ל","צעד קטן שאעשה כל שבוע: ","אדע שהצלחתי כש"]],
+     ["💛","ערכים ומידות",["במחצית הבאה אני רוצה להתחזק ב","צעד קטן שאעשה כל שבוע: ","אדע שהצלחתי כש"]],
+     ["🤝","חברה וכיתה",["במחצית הבאה אני רוצה ","כדי להגיע לזה אני ","אדע שהצלחתי כש"]],
+     ["✍️","משהו אחר",["במחצית הבאה אני רוצה ","כדי להגיע לזה אני ","אדע שהצלחתי כש"]]],
+  ex:"במחצית הבאה אני רוצה להתחיל ללמוד למבחנים לפחות שלושה ימים מראש. כדי להגיע לזה אכתוב את כל תאריכי המבחנים ביומן ואבנה לעצמי לוח למידה."}
+];
+const ENDS=["אני מאמינה בעצמי ובכוחות שלי.","צעד אחרי צעד – אני בדרך.","אני יוצאת למחצית הבאה עם כוחות חדשים.","אני לומדת לראות גם את מה שכבר הצלחתי.",
+ "אני מתפללת שה' יעזור לי להצליח בדרך שבחרתי.","בעזרת ה', אני בטוחה שאצליח.","אני מודה לה' על מה שזכיתי לו, ומתפללת להמשיך ולצמוח."];
+const S=Q.map(()=>({it:[],done:false}));let i=0,end=null,seen=0;
+const $=id=>document.getElementById(id),chat=$('chat'),pad=$('pad');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B=(c,h)=>`<div class="msg ${c}">${h}</div>`;
+const last=k=>S[k].it[S[k].it.length-1];
+const ansOf=k=>S[k].it.map(x=>x.a.trim()).filter(Boolean).map(sent).join(' ');
+const domOf=k=>S[k].it.map(x=>Q[k].d[x.d][1]).join(', ');
+const free=k=>Q[k].d.map((d,n)=>n).filter(n=>!S[k].it.some(x=>x.d===n));
+function stage(){
+  if(i>2)return 'end';
+  const L=last(i);
+  if(!L)return 'dom';
+  if(S[i].it.length===1&&L.r==null)return 'rate';
+  if(!L.ok)return 'ans';
+  return 'more';
+}
+let shownI=-1;
+function render(){
+  // בכל רגע מוצגת רק השאלה הנוכחית – כך הדף נשאר קצר וכמעט לא צריך לגלול
+  let h='';
+  if(i===0&&!S[0].it.length)h+=B('bot','👋 היי! לפני סוף המחצית, בואי נעצור רגע ונסתכל אחורה – ואל המחצית הבאה.\nאין תשובות נכונות או לא נכונות. כתבי בכנות, במילים שלך.');
+  if(i<=2){
+    const k=i,q=Q[k];
+    if(k>0)h+=B('bot',`✔ ${k===1?'שאלה 1 הושלמה':'שאלות 1–2 הושלמו'}. ממשיכות!`);
+    h+=B('bot',`<span class="tag">שאלה ${k+1} מתוך 3</span><h3>${esc(q.q)}</h3>🧭 על מה תרצי לחשוב?`);
+    S[k].it.forEach((x,n)=>{
+      if(n>0)h+=B('bot','➕ באיזה תחום נוסף?');
+      h+=B('me',esc(q.d[x.d][0]+' '+q.d[x.d][1]));
+      if(n===0){
+        h+=B('bot','📊 '+esc(q.rate));
+        if(x.r==null)return;
+        h+=B('me',x.r+' מתוך 5');
+        h+=B('bot',esc(q.react[x.r-1])+`\n<span class="tip">💡 ${esc(q.tip)}</span>`);
+      }else h+=B('bot','✏️ יופי, עוד תחום! מה תרצי לכתוב עליו?');
+      if(x.ok)h+=B('me',esc(x.a));
+    });
+    if(stage()==='more')h+=B('bot',S[k].adding?'➕ באיזה תחום נוסף?':'רוצה להוסיף עוד תחום לשאלה הזו, או להמשיך הלאה?');
+  }else h+=B('bot','🎉 סיימת את שלוש השאלות! עוד בחירה קטנה אחת ויש לך פסקה.');
+  if(shownI!==i){seen=0;shownI=i}
+  chat.innerHTML=h;
+  [...chat.children].forEach((m,k)=>{if(k>=seen)m.classList.add('new')});seen=chat.children.length;
+  [...$('prog').children].forEach((e,k)=>{if(e.tagName==='I')e.className=k<i?'on':k===i?'now':''});
+  $('progT').textContent=i>2?'כמעט סיימנו':`שאלה ${i+1} מתוך 3`;
+  pane();
+}
+const BK='<button class="btn ghost" id="back">→ חזרה</button>';
+const domGrid=list=>`<div class="grid">${list.map(k=>`<button class="opt" data-d="${k}"><b>${Q[i].d[k][0]}</b>${esc(Q[i].d[k][1])}</button>`).join('')}</div>`;
+function pane(){
+  const st=stage(),q=Q[i];
+  if(st==='end'){
+    pad.innerHTML=`<p class="lbl">✨ בחרי משפט סיום לפסקה:</p><div class="grid">${ENDS.map((e,k)=>`<button class="opt" data-e="${k}">${esc(e)}</button>`).join('')}</div><div class="row">${BK}</div>`;
+  }else if(st==='dom'){
+    pad.innerHTML=`<p class="lbl">בחרי תחום אחד:</p>${domGrid(free(i))}${i>0?`<div class="row">${BK}</div>`:''}`;
+  }else if(st==='rate'){
+    pad.innerHTML=`<p class="lbl">${esc(q.rate)}</p><div class="rate">${[1,2,3,4,5].map(n=>`<button data-r="${n}" aria-label="${n}">${n}</button>`).join('')}</div><div class="ends"><span>1 – ${esc(q.lo)}</span><span>5 – ${esc(q.hi)}</span></div><div class="row">${BK}</div>`;
+  }else if(st==='ans'){
+    const L=last(i);
+    pad.innerHTML=`<p class="lbl">✏️ לחצי על היגד כדי להתחיל איתו, והשלימי במילים שלך:</p>
+    <div class="chips">${q.d[L.d][2].map((c,k)=>`<button data-c="${k}">${esc(c.trim())}...</button>`).join('')}</div>
+    ${S[i].it.length===1?`<button class="exb" id="exb" type="button">👀 דוגמה לתשובה מלאה</button><div class="exbox" id="exbox" hidden><p>${esc(q.ex)}</p><button class="exb" id="exc" type="button">✕ סגירה</button></div>`:''}
+    <textarea id="ans" placeholder="כתבי כאן..." aria-label="התשובה שלך">${esc(L.a)}</textarea>
+    <p class="warn" id="warn" hidden></p>
+    <div class="row"><button class="btn" id="send">שמירה ✔</button>${BK}<span class="cnt" id="cnt"></span></div>`;
+    cnt();
+  }else{
+    const f=free(i);
+    if(S[i].adding&&f.length){
+      pad.innerHTML=`<p class="lbl">➕ בחרי תחום נוסף:</p>${domGrid(f)}<div class="row"><button class="btn ghost" id="cancelAdd">ביטול</button></div>`;
+    }else{
+      pad.innerHTML=`<div class="two">
+        <button class="btn" id="next">${i===2?'סיימתי את כל השאלות ✔':'המשך לשאלה הבאה ←'}</button>
+        ${f.length?'<button class="btn ghost" id="add">➕ להוסיף עוד תחום</button>':''}
+      </div><div class="row">${BK}</div>`;
+    }
+  }
+}
+const touch=matchMedia('(pointer:coarse)').matches;
+// גלילה רק במעבר לשאלה חדשה – בלי שום הזזה אחרת של הדף (כל הזזה בזמן נגיעה עלולה לבטל את הלחיצה)
+function show(top){
+  if(top)window.scrollTo(0,0);
+  if(!touch)$('ans')?.focus()}
+// מגן מ"לחיצת רפאים": נגיעה שהתחילה על כפתור שכבר נעלם מהמסך לא תיקלט על כפתור חדש שהופיע במקומו
+let downBtn=null;
+pad.addEventListener('pointerdown',e=>{downBtn=e.target.closest('button')},true);
+pad.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(e.detail!==0&&downBtn&&downBtn!==b&&!downBtn.isConnected){e.preventDefault();return}
+  const st=stage();
+  if(b.id==='add'){S[i].adding=true;render();return}
+  if(b.id==='cancelAdd'){S[i].adding=false;render();return}
+  if(b.id==='back'){
+    if(st==='end'){i=2;S[2].done=false}
+    else if(st==='more'&&S[i].adding){S[i].adding=false}
+    else if(st==='more'){last(i).ok=false}
+    else if(st==='ans'){const L=last(i);L.a=$('ans').value;if(S[i].it.length>1)S[i].it.pop();else L.r=null}
+    else if(st==='rate'){S[i].it.pop()}
+    else if(st==='dom'&&i>0){i--;S[i].done=false}
+    render();return;
+  }
+  if(b.id==='exb'){const x=$('exbox');x.hidden=!x.hidden;return}
+  if(b.id==='exc'){$('exbox').hidden=true;return}
+  if(b.dataset.e!=null){end=ENDS[+b.dataset.e];finish();return}
+  if(b.dataset.d!=null){S[i].adding=false;S[i].it.push({d:+b.dataset.d,r:null,a:'',ok:false});render();show();return}
+  if(b.dataset.r!=null){last(i).r=+b.dataset.r;render();show();return}
+  if(b.id==='next'){S[i].done=true;i++;render();show(true);return}
+  if(b.dataset.c!=null){
+    if($('exbox'))$('exbox').hidden=true;
+    const t=Q[i].d[last(i).d][2][+b.dataset.c],a=$('ans'),v=a.value.trimEnd();
+    a.value=(v?v+(/[.!?]$/.test(v)?' ':'. '):'')+t;if(!touch||document.activeElement===a){a.focus();a.setSelectionRange(a.value.length,a.value.length)}last(i).a=a.value;cnt();return}
+  if(b.id==='send'){
+    const v=$('ans').value.trim(),w=$('warn');
+    if(v.length<15){w.textContent='כתבי עוד קצת – משפט אחד שלם לפחות.';w.hidden=false;return}
+    if(v.includes('...')){w.textContent='נשארו שלוש נקודות (...) בתשובה. השלימי אותן במילים שלך.';w.hidden=false;return}
+    const L=last(i);L.a=v;L.ok=true;
+    const kb=document.activeElement&&document.activeElement.id==='ans';
+    if(kb){document.activeElement.blur();b.disabled=true;
+      setTimeout(()=>{render();show()},350)}   // מחכים שהמקלדת תיסגר ורק אז מחליפים מסך
+    else{render();show()}
+  }
+});
+pad.addEventListener('input',e=>{if(e.target.id==='ans'){last(i).a=e.target.value;cnt()}});
+// כשמתחילים לכתוב – הדוגמה נסגרת לבד
+pad.addEventListener('focusin',e=>{if(e.target.id==='ans'&&$('exbox'))$('exbox').hidden=true});
+function cnt(){const n=($('ans')?.value||'').trim().length;$('cnt').textContent=n?n+' תווים':''}
+
+function sent(s){s=s.replace(/\s+/g,' ').trim();return /[.!?]$/.test(s)?s:s+'.'}
+function compose(){
+  return [ansOf(0),ansOf(1),ansOf(2),end].join(' ');
+}
+const sumT=$('sumT'),st=$('st');
+// ===== חיבור ל-Apps Script =====
+// כשהדף מתארח מחוץ ל-Google (למשל GitHub Pages) – מדביקים כאן את כתובת ה-Web App (מסתיימת ב-/exec)
+const API_URL='';
+const GS=!!(window.google&&google.script&&google.script.run);
+const hasAI=GS||/^https:\/\/script\.google\.com\//.test(API_URL);
+function call(fn,arg){
+  if(GS)return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](arg));
+  return fetch(API_URL,{method:'POST',body:JSON.stringify({fn,arg})})
+    .then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return j.result});
+}
+let MAXC=330;
+function sc(){const n=sumT.value.trim().length;$('sumCnt').textContent=n+' / '+MAXC+' תווים'+(n>MAXC?' – כדאי לקצר':'')}
+function stitched(msg){sumT.value=compose();sc();st.textContent=msg;busy(false)}
+function busy(b){sumT.disabled=b;$('regen').disabled=b;$('copy').disabled=b;$('sum').classList.toggle('load',b)}
+let cs=null;
+function polish(){
+  const data={a1:ansOf(0),a2:ansOf(1),a3:ansOf(2),end:end,q:Q.map(q=>q.q),d:[0,1,2].map(domOf)};
+  const ok=t=>{sumT.value=t;sc();busy(false);st.textContent='זו הצעה שנוסחה מהתשובות שלך. קראי אותה – אם משהו לא מדויק, תקני כאן או לחצי "נסחי שוב".'};
+  const bad=()=>stitched('לא הצלחתי לנסח הפעם, אז חיברתי את התשובות שלך. אפשר ללחוץ "נסחי שוב" בעוד דקה.');
+  if(hasAI){
+    busy(true);sumT.value='';
+    const L=['✍️ קוראת את התשובות שלך...','🔗 מחברת בין הרעיונות...','✨ מלטשת את הניסוח...','⏳ כמעט מוכן...'];let n=0;st.textContent=L[0];
+    const tm=setInterval(()=>{n=Math.min(n+1,L.length-1);st.textContent=L[n]},2500);
+    call('polish',data).then(t=>{clearInterval(tm);t?ok(t):bad()},()=>{clearInterval(tm);bad()});return;
+  }
+  if(cs){
+    busy(true);sumT.value='';st.textContent='✍️ מנסחת את הפסקה שלך...';
+    cs(PROMPT(data),{cache:false,modelTier:'quick'}).then(r=>ok(r.text.trim().replace(/^["״“”]+|["״“”]+$/g,''))).catch(bad);return;
+  }
+  stitched('הפסקה חוברה מהתשובות שלך. עברי עליה ותקני כדי שתישמע רציפה וכמוך.');
+}
+const PROMPT=d=>`את עוזרת לתלמידה באולפנה (בית ספר תורני לבנות) לכתוב פסקת הערכה עצמית לתעודת המחצית, תחת הכותרת "אל עצמי".
+נסחי מחדש את התשובות שלה לפסקה אחת יפה, רציפה וזורמת – לא העתקה של המשפטים שלה כפי שהם, אלא ניסוח מחובר עם מילות קישור טבעיות.
+כללים:
+- עברית תקנית, גוף ראשון, לשון נקבה, כמו מכתב קצר של התלמידה לעצמה.
+- 2 עד 3 משפטים, בין 200 ל-330 תווים. זו מגבלה מחייבת: אל תחרגי ממנה.
+- הפסקה קצרה, אז בחרי מכל תשובה רק את העיקר – משפט אחד לכל חלק. אם כתבה על כמה תחומים, צמצמי אותם לניסוח אחד קצר.
+- נאמנות לתוכן: השתמשי רק במה שהתלמידה כתבה. אל תמציאי עובדות, מקצועות, ציונים, אנשים, ערכים או הישגים. מותר לנסח יפה, אסור להוסיף.
+- סדר: מה עשתה כהשקעה בלימודים ומה יכלה לעשות יותר (בכנות, בלי להלקות ובלי לייפות); הערך מהאולפנה שחשוב לה לקחת איתה ולמה; היעד למחצית הבאה והצעד המעשי.
+- סיימי במשפט שקרוב ברוחו למשפט הסיום שבחרה. אם משפט הסיום כולל פנייה לה' או תפילה, שמרי על הרוח האמונית ועל הכתיב ה' (לא את השם המלא).
+- טון כן, חם ובוגר, מתאים לתעודה שהורים ומורות קוראים. בלי סלנג, בלי אימוג'י, בלי מליצות והגזמות.
+- אם יש בתשובות דבר שלא מתאים לתעודה (פגיעה באחרים, פרטים אישיים רגישים, שמות של תלמידות אחרות), השמיטי אותו.
+- החזירי רק את הפסקה עצמה – בלי כותרת, בלי מרכאות ובלי הסברים.
+
+תשובות התלמידה:
+1. ${d.q[0]} (תחומים: ${d.d[0]})
+${d.a1}
+2. ${d.q[1]} (תחומים: ${d.d[1]})
+${d.a2}
+3. ${d.q[2]} (תחומים: ${d.d[2]})
+${d.a3}
+משפט הסיום שבחרה: ${d.end}`;
+function finish(){
+  pad.hidden=true;$('sum').hidden=false;
+  [...$('prog').children].forEach(e=>{if(e.tagName==='I')e.className='on'});$('progT').textContent='סיימת! 🎉';
+  $('sum').scrollIntoView({block:'start'});polish();
+}
+$('regen').addEventListener('click',polish);
+if(hasAI){
+  $('save').hidden=false;
+  call('getClasses').then(list=>{
+    $('cl').insertAdjacentHTML('beforeend',(list||[]).map(c=>`<option>${esc(c)}</option>`).join(''));
+  }).catch(()=>{});
+  call('getLimits').then(l=>{if(l&&l.max){MAXC=l.max;sc()}}).catch(()=>{});
+}
+let sending=false;
+$('sv').addEventListener('click',()=>{
+  if(sending)return;
+  const name=$('nm').value.trim(),cls=$('cl').value,text=sumT.value.trim(),m=$('svSt');
+  if(name.split(/\s+/).length<2){m.textContent='כתבי שם פרטי ושם משפחה.';$('nm').focus();return}
+  if(!cls){m.textContent='בחרי כיתה.';$('cl').focus();return}
+  if(text.length<40){m.textContent='הפסקה קצרה מדי. כתבי או נסחי אותה לפני השליחה.';return}
+  sending=true;$('sv').disabled=true;m.textContent='שולחת...';
+  call('saveParagraph',{name,cls,text,a1:ansOf(0),a2:ansOf(1),a3:ansOf(2),d:[0,1,2].map(domOf),r:S.map(s=>s.it[0]?.r??'')})
+    .then(r=>{sending=false;$('sv').disabled=false;$('sv').textContent='עדכון השליחה ✔';
+      m.textContent=r&&r.updated?'✅ עודכן! הגרסה החדשה החליפה את הקודמת.':'✅ נשלח! הפסקה נשמרה אצל המחנכת. אם תתקני משהו, לחצי שוב כדי לעדכן.'})
+    .catch(()=>{sending=false;$('sv').disabled=false;m.textContent='השליחה לא הצליחה. נסי שוב בעוד רגע, או העתיקי את הפסקה ושלחי למחנכת.'});
+});
+sumT.addEventListener('input',sc);
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(sumT.value);$('st').textContent='✅ הועתק! עכשיו אפשר להדביק בטופס התעודה.'}
+  catch{sumT.select();$('st').textContent='סמני את הטקסט והעתיקי (Ctrl+C).'}
+});
+$('restart').addEventListener('click',()=>{S.forEach(s=>{s.it=[];s.done=false;s.adding=false});i=0;$('svSt').textContent='';$('sv').textContent='שליחה ✔';seen=0;end=null;$('sum').hidden=true;pad.hidden=false;render();window.scrollTo(0,0)});
+render();
+(async()=>{try{if(!hasAI&&window.claude&&claude.use)cs=await claude.use('sample')}catch{}})();
+}
+</script>
+</body>
+</html>
