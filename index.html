@@ -288,13 +288,15 @@ function compose(){
 const sumT=$('sumT'),st=$('st');
 // ===== חיבור ל-Apps Script =====
 // כשהדף מתארח מחוץ ל-Google (למשל GitHub Pages) – מדביקים כאן את כתובת ה-Web App (מסתיימת ב-/exec)
-const API_URL='https://script.google.com/macros/s/AKfycbyt5CH7JlTMUzZ4APc9MCXuaPagj2XbAZp86CKQ7JAuzdieFnQj-s9KxlJytGwkO8dyjQ/exec';
+const API_URL='';
 const GS=!!(window.google&&google.script&&google.script.run);
 const hasAI=GS||/^https:\/\/script\.google\.com\//.test(API_URL);
 function call(fn,arg){
   if(GS)return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](arg));
-  return fetch(API_URL,{method:'POST',body:JSON.stringify({fn,arg})})
-    .then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return j.result});
+  // אינטרנט חלש: אם הבקשה לא הגיעה או התשובה לא חזרה – מנסים שוב פעם אחת אחרי רגע
+  const once=()=>fetch(API_URL,{method:'POST',body:JSON.stringify({fn,arg})}).then(r=>r.json());
+  return once().catch(()=>new Promise(r=>setTimeout(r,1500)).then(once))
+    .then(j=>{if(j.error)throw new Error(j.error);return j.result});
 }
 let MAXC=330;
 function sc(){const n=sumT.value.trim().length;$('sumCnt').textContent=n+' / '+MAXC+' תווים'+(n>MAXC?' – כדאי לקצר':'')}
