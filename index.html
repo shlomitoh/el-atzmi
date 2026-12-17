@@ -288,7 +288,7 @@ function compose(){
 const sumT=$('sumT'),st=$('st');
 // ===== חיבור ל-Apps Script =====
 // כשהדף מתארח מחוץ ל-Google (למשל GitHub Pages) – מדביקים כאן את כתובת ה-Web App (מסתיימת ב-/exec)
-const API_URL='';
+const API_URL='https://script.google.com/macros/s/AKfycbyt5CH7JlTMUzZ4APc9MCXuaPagj2XbAZp86CKQ7JAuzdieFnQj-s9KxlJytGwkO8dyjQ/exec';
 const GS=!!(window.google&&google.script&&google.script.run);
 const hasAI=GS||/^https:\/\/script\.google\.com\//.test(API_URL);
 function call(fn,arg){
